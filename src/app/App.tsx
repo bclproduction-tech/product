@@ -1,11 +1,9 @@
 import { useState, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import Slider from 'react-slick';
 import {
   BookOpen,
   Calculator,
-  Download,
-  Lightbulb,
   Users,
   Zap,
   CheckCircle,
@@ -13,30 +11,22 @@ import {
   ChevronLeft,
   ChevronRight,
   Globe,
-  Shield,
-  Wifi,
   WifiOff,
   Award,
-  TrendingUp,
-  Target,
   BookMarked,
-  GraduationCap,
   Laptop,
-  Smartphone,
-  Tablet,
   Play,
   Star,
-  Code,
   Brain,
 } from 'lucide-react';
 import { ParticleBackground } from './components/ParticleBackground';
 import { MathParticleBackground } from './components/MathParticleBackground';
-import hesabuImg from '../assets/img/Hesabu_safi.png';
-import classImg from '../assets/img/class.png';
+import hesabuImg from '../assets/img/Hesabu_Safi.png';
+import classImg from '../assets/img/Class.png';
 import screenshot1Img from '../assets/img/screenshot1.png';
 import screenshot2Img from '../assets/img/screenshot2.png';
 import screenshot3Img from '../assets/img/screenshot3.png';
-import studentsImg from '../assets/img/students.png';
+import studentsImg from '../assets/img/Students.png';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Navigation } from './components/Navigation';
@@ -49,6 +39,8 @@ import 'slick-carousel/slick/slick-theme.css';
 
 export default function App() {
   const [activeCard, setActiveCard] = useState<number | null>(null);
+  const [openJuniorGrade, setOpenJuniorGrade] = useState<string | null>(null);
+  const [openSeniorGrade, setOpenSeniorGrade] = useState<string | null>(null);
   const sliderRef = useRef<Slider>(null);
   const heroRef = useRef(null);
 
@@ -58,7 +50,6 @@ export default function App() {
   });
 
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
 
   const whyHesabuData = [
     {
@@ -172,12 +163,199 @@ export default function App() {
     },
   ];
 
-  const curriculumTopics = [
-    { category: 'Algebra', topics: ['Linear Equations', 'Quadratics', 'Polynomials', 'Functions'] },
-    { category: 'Geometry', topics: ['Triangles', 'Circles', 'Transformations', '3D Shapes'] },
-    { category: 'Statistics', topics: ['Data Analysis', 'Probability', 'Graphs', 'Mean & Median'] },
-    { category: 'Trigonometry', topics: ['Sine & Cosine', 'Angles', 'Wave Functions', 'Applications'] },
-  ];
+  const cbcCurriculum = {
+    junior: {
+      title: 'JUNIOR SECONDARY',
+      grades: [
+        {
+          name: 'Grade Seven',
+          subjects: [
+            {
+              name: 'Numbers',
+              topics: ['Whole Numbers', 'Factors', 'Fractions', 'Decimals', 'Squares and Square Roots']
+            },
+            {
+              name: 'Algebra',
+              topics: ['Algebraic Expressions', 'Linear Equations', 'Linear Inequalities',]
+            },
+            {
+              name: 'Measurements',
+              topics: ['Pythagorean Relationship', 'Length', 'Area', 'Volume and capacity', 'Time, distance and Speed', 'Temprature', 'Money']
+            },
+            {
+              name: 'Geometry',
+              topics: ['Angles', 'Geometrical Constructions', ]
+            },
+                        {
+              name: 'Data Handling and Probability',
+              topics: ['Data Handling',]
+            }
+          ]
+        },
+        {
+          name: 'Grade Eight',
+          subjects: [
+            {
+              name: 'Numbers',
+              topics: ['Integers', 'Fractions', 'Decimals', 'Squares and Square Roots', 'Rates, Ratios, Proportion and Percentages']
+            },
+            {
+              name: 'Algebra',
+              topics: ['Algebraic Expressions', 'Linear Equations',]
+            },
+            {
+              name: 'Measurements',
+              topics: ['Circles', 'Area', 'Money', ]
+            },
+            {
+              name: 'Geometry',
+              topics: ['Geometrical Constructions', 'Coordinates and Graphs', 'Scale Drawing', 'Common Solids', ]
+            },
+                        {
+              name: 'Data Handling and Probability',
+              topics: ['Data Presentation and Interpretation', 'Probability', ]
+            }
+          ]
+        },
+        {
+          name: 'Grade Nine',
+          subjects: [
+            {
+              name: 'Numbers',
+              topics: ['Integers', 'Cubes and Cube Roots', 'Indices and Logarithims', 'Compound Proportions and Rates of Work']
+            },
+            {
+              name: 'Algebra',
+              topics: ['Matrices', 'Equations of Straight Lines', 'Linear Inequalities',]
+            },
+            {
+              name: 'Measurements',
+              topics: ['Area', 'Volume of Solids', 'Mass, Volume, Weight and Density', 'Time, Distance and Speed', 'Money', 'Approximation and Errors']
+            },
+            {
+              name: 'Geometry',
+              topics: ['Coordinates and Graphs', 'Scale drawing', 'Similarity and Enlargment', 'Trigonometry', ]
+            },
+            {
+              name: 'Data Handling and Probability',
+              topics: ['Data Interpretation (grouped data)', 'Probability', ]
+            }
+          ]
+        }
+      ]
+    },
+    senior: {
+      title: 'SENIOR SECONDARY',
+      subsections: [
+        {
+          name: 'ESSENTIAL',
+          grades: [
+            {
+              name: 'Grade Ten',
+              subjects: [
+                {
+                  name: 'Algebra',
+                  topics: ['Algebraic operations', 'Sequences', 'Financial mathematics', 'Exponential functions', 'Logarithmic functions']
+                },
+                {
+                  name: 'Trigonometry',
+                  topics: ['Trigonometric functions', 'Basic trigonometric equations', 'Applications']
+                },
+                {
+                  name: 'Statistics and Probability',
+                  topics: ['Applied statistics', 'Probability concepts', 'Data analysis']
+                }
+              ]
+            }
+          ]
+        },
+        {
+          name: 'CORE',
+          grades: [
+            {
+              name: 'Grade Ten',
+              subjects: [
+                {
+                  name: 'Algebra',
+                  topics: ['Polynomial operations', 'Quadratic functions', 'Indices and logarithms', 'Exponential functions']
+                },
+                {
+                  name: 'Trigonometry',
+                  topics: ['Trigonometric ratios', 'Trigonometric equations', 'Sine and cosine rules', 'Applications']
+                },
+                {
+                  name: 'Calculus',
+                  topics: ['Limits and continuity', 'Basic differentiation', 'Basic integration']
+                },
+                {
+                  name: 'Geometry',
+                  topics: ['Coordinate geometry', 'Transformations', 'Vector geometry']
+                },
+                {
+                  name: 'Statistics and Probability',
+                  topics: ['Descriptive statistics', 'Probability distributions', 'Normal distribution', 'Correlation']
+                }
+              ]
+            },
+            {
+              name: 'Form Three',
+              subjects: [
+                {
+                  name: 'Advanced Algebra',
+                  topics: ['Partial fractions', 'Binomial theorem', 'Sequences and series', 'Mathematical induction']
+                },
+                {
+                  name: 'Trigonometry',
+                  topics: ['Double angle formulas', 'Trigonometric identities', 'Inverse trigonometric functions']
+                },
+                {
+                  name: 'Calculus',
+                  topics: ['Differentiation rules', 'Applications of differentiation', 'Integration techniques', 'Applications of integration']
+                },
+                {
+                  name: 'Vectors',
+                  topics: ['Vector operations', 'Scalar and vector products', 'Geometric applications']
+                },
+                {
+                  name: 'Coordinate Geometry',
+                  topics: ['Equation of lines', 'Circle equations', 'Conic sections']
+                },
+                {
+                  name: 'Statistics and Probability',
+                  topics: ['Hypothesis testing', 'Chi-squared test', 'Confidence intervals']
+                }
+              ]
+            },
+            {
+              name: 'Form Four',
+              subjects: [
+                {
+                  name: 'Advanced Calculus',
+                  topics: ['Differential equations', 'Real-world applications', 'Numerical methods']
+                },
+                {
+                  name: 'Linear Algebra',
+                  topics: ['Matrices and determinants', 'Systems of equations', 'Eigenvalues', 'Matrix transformations']
+                },
+                {
+                  name: 'Advanced Statistics',
+                  topics: ['Poisson distribution', 'Binomial distribution', 'Sampling theory', 'Regression analysis']
+                },
+                {
+                  name: 'Complex Numbers',
+                  topics: ['Complex operations', 'Modulus and argument', 'De Moivre\'s theorem']
+                },
+                {
+                  name: 'Mathematical Modeling',
+                  topics: ['Real-world applications', 'Problem-solving strategies', 'Advanced financial mathematics']
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  };
 
   const faqs = [
     {
@@ -534,31 +712,158 @@ export default function App() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {curriculumTopics.map((curriculum, index) => (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Junior Secondary */}
+            <div className="space-y-8">
               <motion.div
-                key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 rounded-3xl p-8 hover:border-[#C1164A]/50 transition-all duration-300"
+                transition={{ duration: 0.8 }}
+                className="text-center"
               >
-                <div className="bg-gradient-to-r from-[#8B1538] to-[#C1164A] rounded-2xl p-3 inline-block mb-4">
-                  <BookMarked className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-white">{curriculum.category}</h3>
-                <ul className="space-y-2">
-                  {curriculum.topics.map((topic, topicIndex) => (
-                    <li key={topicIndex} className="flex items-center gap-2 text-gray-400">
-                      <CheckCircle className="w-4 h-4 text-[#4a90e2]" />
-                      <span>{topic}</span>
-                    </li>
-                  ))}
-                </ul>
+                <h3 className="text-3xl font-bold mb-2">
+                  <span className="bg-gradient-to-r from-[#4a90e2] to-[#6ba3e8] bg-clip-text text-transparent">
+                    {cbcCurriculum.junior.title}
+                  </span>
+                </h3>
               </motion.div>
-            ))}
+
+              <div className="space-y-4">
+                {cbcCurriculum.junior.grades.map((grade, index) => (
+                  <div key={grade.name}>
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                      whileHover={{ y: -5 }}
+                      onClick={() => setOpenJuniorGrade(openJuniorGrade === grade.name ? null : grade.name)}
+                      className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 rounded-3xl p-4 hover:border-[#C1164A]/50 transition-all duration-300 cursor-pointer"
+                    >
+                      <div className="bg-gradient-to-r from-[#8B1538] to-[#C1164A] rounded-2xl p-3 inline-block mb-3">
+                        <BookMarked className="w-5 h-5" />
+                      </div>
+                      <h4 className="text-lg font-bold text-white">{grade.name}</h4>
+                    </motion.div>
+
+                    {/* Expandable Topics Card */}
+                    <AnimatePresence>
+                      {openJuniorGrade === grade.name && (
+                        <motion.div
+                          key={grade.name}
+                          initial={{ opacity: 0, height: 0, y: -10 }}
+                          animate={{ opacity: 1, height: 'auto', y: 0 }}
+                          exit={{ opacity: 0, height: 0, y: -10 }}
+                          transition={{ duration: 0.3, ease: 'easeInOut' }}
+                          className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 rounded-3xl p-6 mt-4 overflow-hidden"
+                        >
+                          <div className="space-y-6">
+                            {grade.subjects.map((subject, _subjectIndex) => (
+                              <div key={subject.name}>
+                                <h5 className="text-lg font-semibold text-white mb-3">{subject.name}</h5>
+                                <ul className="space-y-2">
+                                  {subject.topics.map((topic, topicIndex) => (
+                                    <li key={topicIndex} className="flex items-center gap-2 text-gray-400">
+                                      <CheckCircle className="w-4 h-4 text-[#4a90e2] flex-shrink-0" />
+                                      <span>{topic}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Senior Secondary */}
+            <div className="space-y-8">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="text-center"
+              >
+                <h3 className="text-3xl font-bold mb-2">
+                  <span className="bg-gradient-to-r from-[#C1164A] to-[#4a90e2] bg-clip-text text-transparent">
+                    {cbcCurriculum.senior.title}
+                  </span>
+                </h3>
+              </motion.div>
+
+              <div className="space-y-8">
+                {cbcCurriculum.senior.subsections.map((subsection, subsectionIndex) => (
+                  <div key={subsection.name} className="space-y-4">
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, delay: subsectionIndex * 0.2 }}
+                      className="text-center"
+                    >
+                      <h4 className="text-2xl font-semibold text-gray-300">{subsection.name}</h4>
+                    </motion.div>
+
+                    <div className="space-y-4">
+                      {subsection.grades.map((grade, gradeIndex) => (
+                        <div key={grade.name}>
+                          <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: gradeIndex * 0.1 }}
+                            whileHover={{ y: -5 }}
+                            onClick={() => setOpenSeniorGrade(openSeniorGrade === `${subsection.name}-${grade.name}` ? null : `${subsection.name}-${grade.name}`)}
+                            className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 rounded-3xl p-4 hover:border-[#C1164A]/50 transition-all duration-300 cursor-pointer"
+                          >
+                            <div className="bg-gradient-to-r from-[#8B1538] to-[#C1164A] rounded-2xl p-3 inline-block mb-3">
+                              <BookMarked className="w-5 h-5" />
+                            </div>
+                            <h5 className="text-lg font-bold text-white">{grade.name}</h5>
+                          </motion.div>
+
+                          {/* Expandable Topics Card */}
+                          <AnimatePresence>
+                            {openSeniorGrade === `${subsection.name}-${grade.name}` && (
+                              <motion.div
+                                key={`${subsection.name}-${grade.name}`}
+                                initial={{ opacity: 0, height: 0, y: -10 }}
+                                animate={{ opacity: 1, height: 'auto', y: 0 }}
+                                exit={{ opacity: 0, height: 0, y: -10 }}
+                                transition={{ duration: 0.3, ease: 'easeInOut' }}
+                                className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 rounded-3xl p-6 mt-4 overflow-hidden"
+                              >
+                                <div className="space-y-6">
+                                  {grade.subjects.map((subject, _subjectIndex) => (
+                                    <div key={subject.name}>
+                                      <h6 className="text-lg font-semibold text-white mb-3">{subject.name}</h6>
+                                      <ul className="space-y-2">
+                                        {subject.topics.map((topic, topicIndex) => (
+                                          <li key={topicIndex} className="flex items-center gap-2 text-gray-400">
+                                            <CheckCircle className="w-4 h-4 text-[#4a90e2] flex-shrink-0" />
+                                            <span>{topic}</span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

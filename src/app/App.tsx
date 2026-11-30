@@ -1246,7 +1246,7 @@ export default function App() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://bclproduction-tech.github.io/Beduni_Company_Limited/"
+                    href="https://beduni.co.ke/"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
                     BCL Website
@@ -1266,10 +1266,10 @@ export default function App() {
               © 2026 Hesabu Safi by BCL. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm text-gray-400">
-              <a href="https://bclproduction-tech.github.io/Beduni_Company_Limited/legal/privacy-policy.html" className="hover:text-white transition-colors">
+              <a href="https://beduni.co.ke/legal/privacy-policy.html" className="hover:text-white transition-colors">
                 Privacy Policy
               </a>
-              <a href="https://bclproduction-tech.github.io/Beduni_Company_Limited/legal/terms-of-service.html" className="hover:text-white transition-colors">
+              <a href="https://beduni.co.ke/legal/terms-of-service.html" className="hover:text-white transition-colors">
                 Terms of Service
               </a>
             </div>
